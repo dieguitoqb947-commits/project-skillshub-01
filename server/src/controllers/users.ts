@@ -30,17 +30,6 @@ export const getCurrentUser = async (req: Request, res: Response) => {
 export const createUser = async (req: Request, res: Response) => {
     const { name, email, password } = req.body as { name: string, email: string, password: string };
 
-    if (!name || !email || !password) {
-         throw Object.assign(
-            new Error(ERROR_MESSAGES.requiredFields), 
-            { statusCode: 400 });
-    }
-
-    if(password.length < LIMITS.passwordMinLength) {
-        throw Object.assign(
-            new Error(ERROR_MESSAGES.passwordMinLength), 
-            { statusCode: 400 });
-    }
 
     const hashedPassword = await bcrypt.hash(password, LIMITS.bcryptCost);
 
@@ -71,11 +60,6 @@ export const createUser = async (req: Request, res: Response) => {
 export const loginUser = async (req: Request, res: Response) => {
     const { email, password } = req.body as { email: string, password: string };
 
-    if(!email || !password) {
-        throw Object.assign(
-            new Error(ERROR_MESSAGES.loginRequired), 
-            { statusCode: 400 });
-    }
 
     const user = await User.findOne( { email })
     if(!user) {
