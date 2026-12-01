@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Navigate } from 'react-router-dom';
 import { useCurrentUser } from '../../context/CurrentUserContext';
 import { AuthApiError, getOffers, deleteOffer } from '../../utils/api';
 import type { Offer } from '../../types';
@@ -91,7 +90,6 @@ if (isLoading) {
     </section>
   );
 }
-if (!currentUser) return <Navigate to="/" replace />;
 
   return (
     <section className="ofertas">

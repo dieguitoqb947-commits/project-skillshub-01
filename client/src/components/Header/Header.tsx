@@ -1,17 +1,29 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 import { AuthModal } from '../AuthModal/AuthModal';
 import { useCurrentUser } from '../../context/CurrentUserContext';
 import SuccessRegister from '../SuccessRegister/SuccessRegister';
 
+
 const Header = () => {
       const { currentUser, isLoading, signOut } = useCurrentUser();
       const navigate = useNavigate();
+      const location = useLocation();
       const  [ isAuthModalOpen, setIsAuthModalOpen ] = useState(false);
       const  [ authMode, setAuthMode ] = useState<'signin' | 'signup'>('signin');
       const  [ isSuccessRegisterOpen, setIsSuccessRegisterOpen ] = useState(false);
+      
 
 
+  useEffect(() => {
+    const state =  location.state as { openAuthModal?: boolean } | null;
+    if(!state?.openAuthModal) return;
+
+    setAuthMode('signin');
+    setIsAuthModalOpen(true);
+    navigate(location.pathname, { replace: true, state: null });
+
+  },[location, navigate])
 
 
 
